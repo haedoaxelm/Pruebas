@@ -1,0 +1,251 @@
+<html>
+<head>
+    <title>Zeri</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon: cambia según la skin seleccionada (se actualiza con JS) -->
+    <link id="favicon" rel="icon" href="https://wiki.leagueoflegends.com/en-us/images/thumb/Zeri_OriginalCircle.png/48px-Zeri_OriginalCircle.png?8ae8b">
+    <!-- Bootstrap 5: framework CSS para estilos base y utilidades -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- Botón ☰ visible solo en pantallas pequeñas -->
+    <button class="btn-hamburguesa" onclick="toggleMenu()">☰</button>
+
+    <!-- Menú de navegación lateral con enlaces a las secciones -->
+    <!-- Medidor de voltaje: fuera del nav para que sea visible en móvil sin abrir el menú -->
+    <div id="voltaje-panel">
+        <div id="voltaje-label">⚡ Voltaje</div>
+        <div id="voltaje-fondo">
+            <div id="voltaje-barra"></div>
+        </div>
+        <div id="voltaje-numero">0%</div>
+    </div>
+
+    <!-- Overlay de descarga total -->
+    <div id="descarga-overlay"></div>
+    <div id="texto-descarga">⚡ SOBRECARGA ⚡</div>
+
+    <nav class="navbar-lateral">
+        <a href="#inicio">Inicio</a>
+        <a href="#lore">Lore</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#trivia">Trivia</a>
+    </nav>
+
+    <!-- ============================================================
+         SECCIÓN HERO
+         Presentación del personaje con imagen y selector de skins.
+    ============================================================ -->
+    <section class="hero" id="inicio">
+        <div class="hero-texto">
+            <p class="hero-subtitulo">La Chispa de Zaun</p>
+            <h1>Zeri</h1>
+            <p class="descripcion">
+                Zeri es una joven de Zaun que creció canalizando electricidad a través de su cuerpo.
+                Usa una pistola artesanal construida por su familia para proteger a los suyos.
+                Rápida, impulsiva y con el corazón en el lugar correcto.
+            </p>
+        </div>
+        <div class="hero-imagen">
+            <!-- Imagen principal: src se actualiza con JS según la skin elegida -->
+            <img id="imagen-principal" src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zeri_0.jpg" width="450">
+
+            <!-- Carrusel de skins: al clicar una miniatura cambia el tema visual -->
+            <div class="contenedor-skins" style="margin-top: 16px;">
+                <button onclick="moverSkins(-1)">◀</button>
+                <div class="skins" id="contenedor-imagenes">
+                    <div class="skin-item">
+                        <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zeri_0.jpg" width="100" class="skin" onclick="cambiarColor('base')">
+                        <p>Zeri</p>
+                    </div>
+                    <div class="skin-item">
+                        <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zeri_1.jpg" width="100" class="skin" onclick="cambiarColor('witheredrose')">
+                        <p>Withered Rose</p>
+                    </div>
+                    <div class="skin-item">
+                        <img src="https://wiki.leagueoflegends.com/en-us/images/Zeri_OceanSongSkin.jpg?7853b" width="100" class="skin" onclick="cambiarColor('oceansong')">
+                        <p>Ocean Song</p>
+                    </div>
+                    <div class="skin-item">
+                        <img src="https://wiki.leagueoflegends.com/en-us/images/Zeri_ImmortalJourneySkin.jpg?92a3f" width="100" class="skin" onclick="cambiarColor('immortaljourney')">
+                        <p>Immortal Journey</p>
+                    </div>
+                    <div class="skin-item">
+                        <img src="https://wiki.leagueoflegends.com/en-us/images/Zeri_FrightNightSkin.jpg?e8d99" width="100" class="skin" onclick="cambiarColor('frightnight')">
+                        <p>Fright Night</p>
+                    </div>
+                    <div class="skin-item">
+                        <img src="https://wiki.leagueoflegends.com/en-us/images/Zeri_PrestigeFrightNightSkin.jpg?4c6cb" width="100" class="skin" onclick="cambiarColor('prestige')">
+                        <p>Prestige Fright Night</p>
+                    </div>
+                    <div class="skin-item">
+                        <img src="https://wiki.leagueoflegends.com/en-us/images/Zeri_WinterWonderSkin.jpg?4d8b3" width="100" class="skin" onclick="cambiarColor('winterwonder')">
+                        <p>Winter Wonder</p>
+                    </div>
+                </div>
+                <button onclick="moverSkins(1)">▶</button>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ============================================================
+         SECCIÓN LORE
+         Historia resumida del personaje.
+    ============================================================ -->
+    <section class="lore">
+        <h2 id="lore">Lore</h2>
+        <p class="descripcion">
+            Zeri creció en los callejones grises de Zaun, rodeada de una familia unida que le enseñó 
+        que la comunidad es lo más importante. Desde pequeña manifestó una conexión inusual con 
+        la electricidad, que fluía a través de su cuerpo reflejando sus emociones. Su abuela le 
+        construyó una pistola especial para canalizar ese poder y Zeri la usa para proteger 
+        a los suyos de las bandas y peligros de Zaun. Sueña con un futuro mejor para su ciudad 
+        y corre hacia él con toda la energía que lleva dentro.
+        </p>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN ESTADÍSTICAS
+         Barras de progreso que muestran los stats base del personaje.
+         El ancho de .stat-barra (en %) es proporcional al valor del stat.
+    ============================================================ -->
+    <section>
+        <h2>Estadísticas Base</h2>
+        <div class="stats-contenedor">
+            <img src="https://media1.tenor.com/m/ia_kV_6hmJgAAAAC/zeri-league-of-legends.gif" width="250">
+            <div class="stats">
+                <div class="stat-fila">
+                    <span class="stat-nombre">❤️ HP</span>
+                    <div class="stat-barra-contenedor">
+                        <div class="stat-barra" style="width: 70%"></div>
+                    </div>
+                    <span class="stat-valor">600</span>
+                </div>
+                <div class="stat-fila">
+                    <span class="stat-nombre">💧 Maná</span>
+                    <div class="stat-barra-contenedor">
+                        <div class="stat-barra" style="width: 40%"></div>
+                    </div>
+                    <span class="stat-valor">250</span>
+                </div>
+                <div class="stat-fila">
+                    <span class="stat-nombre">⚔️ Daño</span>
+                    <div class="stat-barra-contenedor">
+                        <div class="stat-barra" style="width: 55%"></div>
+                    </div>
+                    <span class="stat-valor">56</span>
+                </div>
+                <div class="stat-fila">
+                    <span class="stat-nombre">🛡️ Armadura</span>
+                    <div class="stat-barra-contenedor">
+                        <div class="stat-barra" style="width: 30%"></div>
+                    </div>
+                    <span class="stat-valor">24</span>
+                </div>
+                <div class="stat-fila">
+                    <span class="stat-nombre">✨ Res. Mágica</span>
+                    <div class="stat-barra-contenedor">
+                        <div class="stat-barra" style="width: 35%"></div>
+                    </div>
+                    <span class="stat-valor">30</span>
+                </div>
+                <div class="stat-fila">
+                    <span class="stat-nombre">👟 Velocidad</span>
+                    <div class="stat-barra-contenedor">
+                        <div class="stat-barra" style="width: 60%"></div>
+                    </div>
+                    <span class="stat-valor">330</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN HABILIDADES
+         Cada tarjeta muestra una habilidad. Al hacer hover sobre ella
+         aparece un video de demostración a la derecha (tooltip-video).
+         El video se crea dinámicamente con JS para no cargarlo antes.
+    ============================================================ -->
+    <section>
+        <h2 id="habilidades">Habilidades</h2>
+        <div class="habilidades">
+
+            <div class="tarjeta">
+                <h3>Pasiva - Batería Humana</h3>
+                <p>Moverse y lanzar Ráfaga de Luz permite que Zeri almacene energía</p>
+                <!-- data-src guarda la URL del video; JS la usa al hacer hover -->
+                <div class="tooltip-video" data-src="https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/94ba5728f3682831b2a1fbcb9f57301354c0622d.mp4?accountingTag=LoL"></div>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Q - Ráfaga de Luz</h3>
+                <p>Dispara 7 balas consecutivas</p>
+                <div class="tooltip-video" data-src="https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/706f1f68e833f78d31d1d52496b6c6a61cc78809.mp4?accountingTag=LoL"></div>
+            </div>
+
+            <div class="tarjeta">
+                <h3>W - Láser Ultracargado</h3>
+                <p>Dispara un pulso eléctrico, al impactar una pared se extiende como láser de largo alcance</p>
+                <div class="tooltip-video" data-src="https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/ed2e023cbd33c89389e704988f9009e7cbaa7bc0.mp4?accountingTag=LoL"></div>
+            </div>
+
+            <div class="tarjeta">
+                <h3>E - Chispazo</h3>
+                <p>Desplazamiento rápido hacia adelante, puede atravesar paredes</p>
+                <div class="tooltip-video" data-src="https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/dea1f418527e51a1d2a854319afbda7fea1d2c40.mp4?accountingTag=LoL"></div>
+            </div>
+
+            <div class="tarjeta">
+                <h3>R - Estallido Eléctrico</h3>
+                <p>Descarga una nova de electricidad y potencia a Zeri</p>
+                <div class="tooltip-video" data-src="https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/5c7cda8871095362c07c6d7b33d2ac759ab79293.mp4?accountingTag=LoL"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- ============================================================
+         SECCIÓN TRIVIA
+         Mini juego de 5 preguntas. Muestra una pregunta a la vez.
+         Al terminar muestra el puntaje y un mensaje personalizado.
+    ============================================================ -->
+    <section>
+        <h2 id="trivia">⚡ Trivia: ¿Cuánto sabés de Zeri?</h2>
+        <div class="lore"><p class="descripcion">Ponete a prueba con 5 preguntas sobre La Chispa de Zaun</p></div>
+        <div id="trivia-contenedor" style="max-width:500px;margin:0 auto;">
+
+            <!-- Panel de pregunta activa -->
+            <div id="trivia-pregunta" class="minijuego-tarjeta">
+                <p id="numero-pregunta" class="meta-texto">Pregunta 1 de 5</p>
+                <h3 id="texto-pregunta" style="color:white;font-size:18px;margin:0 0 20px 0;"></h3>
+                <div id="opciones"></div> <!-- Los botones de opción se generan con JS -->
+            </div>
+
+            <!-- Panel de resultado final (oculto hasta terminar la trivia) -->
+            <div id="trivia-resultado" style="display:none;" class="minijuego-tarjeta">
+                <h3 id="resultado-titulo" class="resultado-titulo"></h3>
+                <p id="resultado-puntaje" style="color:white;font-size:18px;"></p>
+                <p id="resultado-mensaje" class="descripcion" style="margin:10px 0 20px 0;"></p>
+                <button class="btn-reiniciar" onclick="reiniciarTrivia()">Jugar de nuevo ⚡</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>Fan page no oficial de Zeri — League of Legends es propiedad de Riot Games</p>
+        <p>Hecho con HTML, CSS y JavaScript</p>
+        <p>Desarrollado por Perez Haedo Axel Manuel</p>
+    </footer>
+
+   <script src="script.js"></script>
+</body>
+</html>
